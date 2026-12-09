@@ -1,4 +1,3 @@
-//Partie script Javascript
 <script setup>
 import { ref } from 'vue'
 

@@ -1,0 +1,52 @@
+:root {
+  --text: #222;
+  --muted: #666;
+  --line: #ddd;
+  --bg: #fff;
+  --code-bg: #f6f7f9;
+  --accent: #2563eb;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; }
+
+.layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+.sidebar { display: flex; flex-direction: column; gap: 2px; padding: 20px 12px; border-right: 1px solid var(--line); position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sidebar strong { padding: 0 8px 12px; }
+.sidebar button { padding: 8px; border: 0; border-radius: 4px; background: none; color: var(--muted); text-align: left; font-size: 14px; }
+.sidebar button:hover { background: var(--code-bg); }
+.sidebar button.active { color: var(--accent); background: var(--code-bg); font-weight: 600; }
+
+main { max-width: 820px; width: 100%; padding: 0 32px 40px; }
+
+.progress { height: 3px; margin: 0 -32px 32px; background: var(--line); }
+.progress div { height: 100%; background: var(--accent); }
+
+h1 { margin: 0 0 8px; font-size: 32px; }
+.lead { margin: 0 0 20px; color: var(--muted); font-size: 18px; }
+.points { margin: 0 0 24px; padding-left: 20px; line-height: 1.7; }
+.note { margin: 24px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); color: var(--muted); }
+
+.code { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--code-bg); overflow: hidden; }
+.code figcaption { display: flex; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+.code .lang { color: var(--muted); font-weight: 400; }
+.code pre { margin: 0; padding: 14px; overflow-x: auto; font: 13px/1.6 ui-monospace, Consolas, monospace; }
+
+.navigation { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); }
+.navigation button { padding: 8px 16px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
+.navigation button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.navigation button:disabled { opacity: .4; cursor: default; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .sidebar strong { display: none; }
+  .sidebar button { white-space: nowrap; }
+  main { padding: 0 16px 32px; }
+  .progress { margin: 0 -16px 24px; }
+}

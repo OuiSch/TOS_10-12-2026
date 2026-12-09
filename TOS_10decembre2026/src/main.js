@@ -6,8 +6,9 @@ createApp(App).mount('#app')
 
 
 /*
-7. Ce que tu démontres avec Vue.js
-Critère de ta grille	Démonstration dans le projet
+Ce que tu démontres avec Vue.js
+
+Critère de la grille	Démonstration dans le projet
 Découpage en composants	Plusieurs fichiers .vue
 Responsabilités	Chaque composant a une mission
 Entrées	defineProps()
@@ -19,7 +20,7 @@ Smart/Dumb	Logique dans App.vue, présentation dans les enfants
 Couplage	Communication par Props et événements
 Composition	Import et assemblage des composants
 
-8. Préparation de ta vidéo de 3 à 5 minutes
+Préparation de la vidéo de 3 à 5 minutes
 Tu peux conserver le scénario de présentation précédent, mais remplacer les termes React par Vue.js.
 
 Les éléments à montrer absolument :
