@@ -1,46 +1,6 @@
 export const slides = [
   {
     id: 1,
-    navTitle: 'Introduction',
-    title: 'Le développement orienté composants',
-    lead: 'Découper une interface en parties réutilisables',
-    points: [
-      { title: 'Découper', text: 'Une interface = une responsabilité.' },
-      { title: 'Réutiliser', text: 'Un même composant = plusieurs endroits.' },
-      { title: 'Maintenir', text: 'On modifie une partie sans toucher au reste.' }
-    ],
-    codes: [
-      {
-        title: 'Structure du projet',
-        language: 'text',
-        code: `src/
-├── App.vue
-├── main.js
-└── components/
-    ├── TaskForm.vue
-    ├── TaskList.vue
-    ├── TaskItem.vue
-    └── TaskCounter.vue`
-      },
-      {
-        title: 'App.vue assemble les composants',
-        code: `<script setup>
-import TaskForm from './components/TaskForm.vue'
-import TaskList from './components/TaskList.vue'
-import TaskCounter from './components/TaskCounter.vue'
-</script>
-
-<template>
-  <h1>Mes tâches</h1>
-  <TaskForm />
-  <TaskList />
-  <TaskCounter />
-</template>`
-      }
-    ]
-  },
-  {
-    id: 2,
     navTitle: 'Qu’est-ce qu’un composant ?',
     title: 'Qu’est-ce qu’un composant ?',
     lead: 'Une partie indépendante de l’interface',
@@ -81,7 +41,7 @@ import TaskCounter from './TaskCounter.vue'
     ]
   },
   {
-    id: 3,
+    id: 2,
     navTitle: 'Pourquoi les utiliser ?',
     title: 'Pourquoi utiliser des composants ?',
     lead: '',
@@ -114,56 +74,7 @@ import TaskCounter from './TaskCounter.vue'
     ]
   },
   {
-    id: 4,
-    navTitle: 'Responsabilités',
-    title: 'Les responsabilités',
-    lead: '',
-    points: [
-      { title: 'App.vue', text: 'Garde la liste des tâches et coordonne.' },
-      { title: 'TaskForm.vue', text: 'Gère la saisie d’une nouvelle tâche.' },
-      { title: 'TaskList.vue', text: 'Affiche une liste de TaskItem.' },
-      { title: 'TaskItem.vue', text: 'Affiche une seule tâche.' }
-    ],
-    codes: [
-      {
-        title: 'TaskForm.vue : saisir une tâche',
-        code: `<script setup>
-import { ref } from 'vue'
-
-const emit = defineEmits(['add-task'])
-const title = ref('')
-
-function submit() {
-  if (!title.value.trim()) return
-  emit('add-task', title.value)
-  title.value = ''
-}
-</script>
-
-<template>
-  <form @submit.prevent="submit">
-    <input v-model="title" placeholder="Nouvelle tâche" />
-    <button>Ajouter</button>
-  </form>
-</template>`
-      },
-      {
-        title: 'TaskCounter.vue : afficher un total',
-        code: `<script setup>
-defineProps({
-  total: Number,
-  done: Number
-})
-</script>
-
-<template>
-  <p>{{ done }} / {{ total }} terminée(s)</p>
-</template>`
-      }
-    ]
-  },
-  {
-    id: 5,
+    id: 3,
     navTitle: 'Entrées et sorties',
     title: 'Props et événements',
     lead: 'Un composant reçoit des données (props) et prévient son parent (événements).',
@@ -197,111 +108,10 @@ const emit = defineEmits(['toggle-task', 'delete-task'])
   </li>
 </template>`
       },
-      {
-        title: 'Props avec type et valeur par défaut',
-        code: `defineProps({
-  title: { type: String, required: true },
-  done: { type: Boolean, default: false },
-  priority: { type: Number, default: 1 }
-})`
-      },
-      {
-        title: 'Syntaxe TypeScript (optionnelle)',
-        language: 'ts',
-        code: `const props = defineProps<{
-  task: { id: number; title: string; done: boolean }
-}>()
-
-const emit = defineEmits<{
-  (e: 'delete-task', id: number): void
-}>()`
-      }
     ]
   },
   {
-    id: 6,
-    navTitle: 'Communication',
-    title: 'Communication entre composants',
-    lead: 'Les données descendent avec les props, les événements remontent.',
-    points: [
-      { title: 'Parent → enfant', text: 'Avec des props : :task="task".' },
-      { title: 'Enfant → parent', text: 'Avec un événement : @delete-task.' },
-      { title: 'Composition', text: 'Un composant en contient d’autres.' }
-    ],
-    codes: [
-      {
-        title: 'TaskList.vue : transmettre et relayer',
-        code: `<script setup>
-import TaskItem from './TaskItem.vue'
-
-defineProps({ tasks: Array })
-defineEmits(['toggle-task', 'delete-task'])
-</script>
-
-<template>
-  <ul>
-    <TaskItem
-      v-for="task in tasks"
-      :key="task.id"
-      :task="task"
-      @toggle-task="$emit('toggle-task', $event)"
-      @delete-task="$emit('delete-task', $event)"
-    />
-  </ul>
-</template>`
-      },
-      {
-        title: 'App.vue : réagir aux événements',
-        code: `<script setup>
-import { ref } from 'vue'
-import TaskForm from './components/TaskForm.vue'
-import TaskList from './components/TaskList.vue'
-
-const tasks = ref([
-  { id: 1, title: 'Apprendre Vue', done: false }
-])
-
-function addTask(title) {
-  tasks.value.push({ id: Date.now(), title, done: false })
-}
-
-function deleteTask(id) {
-  tasks.value = tasks.value.filter(t => t.id !== id)
-}
-
-function toggleTask(id) {
-  const task = tasks.value.find(t => t.id === id)
-  task.done = !task.done
-}
-</script>
-
-<template>
-  <TaskForm @add-task="addTask" />
-  <TaskList
-    :tasks="tasks"
-    @toggle-task="toggleTask"
-    @delete-task="deleteTask"
-  />
-</template>`
-      },
-      {
-        title: 'v-model sur un composant',
-        code: `<!-- Parent -->
-<SearchInput v-model="search" />
-
-<!-- SearchInput.vue -->
-<script setup>
-const model = defineModel()
-</script>
-
-<template>
-  <input v-model="model" />
-</template>`
-      }
-    ]
-  },
-  {
-    id: 7,
+    id: 4,
     navTitle: 'Parents et enfants',
     title: 'Parents et enfants',
     lead: 'Un parent utilise des composants enfants dans son template.',
@@ -356,104 +166,7 @@ const model = defineModel()
     ]
   },
   {
-    id: 8,
-    navTitle: 'Locaux et globaux',
-    title: 'Composants locaux et globaux',
-    lead: 'La portée détermine où un composant est utilisable.',
-    points: [
-      { title: 'Local', text: 'Importé dans le composant qui l’utilise.' },
-      { title: 'Global', text: 'Enregistré une fois, utilisable partout.' }
-    ],
-    codes: [
-      {
-        title: 'Local : import dans le composant',
-        code: `<script setup>
-import TaskItem from './TaskItem.vue'
-</script>
-
-<template>
-  <TaskItem :task="task" />
-</template>`
-      },
-      {
-        title: 'Global : enregistrement dans main.js',
-        code: `import { createApp } from 'vue'
-import App from './App.vue'
-import BaseButton from './components/BaseButton.vue'
-
-const app = createApp(App)
-
-app.component('BaseButton', BaseButton)
-
-app.mount('#app')`
-      },
-      {
-        title: 'Utilisation d’un composant global',
-        code: `<!-- Aucun import nécessaire -->
-<template>
-  <BaseButton>Valider</BaseButton>
-</template>`
-      }
-    ]
-  },
-  {
-    id: 9,
-    navTitle: 'Composants dynamiques',
-    title: 'Composants dynamiques',
-    lead: 'Afficher un composant différent selon l’état, avec <component :is>.',
-    codes: [
-      {
-        title: 'Changer de composant avec des boutons',
-        code: `<script setup>
-import { ref } from 'vue'
-import TaskList from './TaskList.vue'
-import TaskCounter from './TaskCounter.vue'
-
-const active = ref(TaskList)
-</script>
-
-<template>
-  <button @click="active = TaskList">Liste</button>
-  <button @click="active = TaskCounter">Compteur</button>
-
-  <component :is="active" />
-</template>`
-      },
-      {
-        title: 'Choisir par nom avec un objet',
-        code: `<script setup>
-import { ref } from 'vue'
-import TaskList from './TaskList.vue'
-import TaskCounter from './TaskCounter.vue'
-
-const views = { list: TaskList, counter: TaskCounter }
-const current = ref('list')
-</script>
-
-<template>
-  <select v-model="current">
-    <option value="list">Liste</option>
-    <option value="counter">Compteur</option>
-  </select>
-
-  <component :is="views[current]" />
-</template>`
-      },
-      {
-        title: 'Garder l’état avec KeepAlive',
-        code: `<KeepAlive>
-  <component :is="active" />
-</KeepAlive>`
-      },
-      {
-        title: 'À ne pas confondre : v-if',
-        code: `<TaskList v-if="showList" />
-<TaskCounter v-else />`
-      }
-    ]
-  },
-  {
-    id: 10,
+    id: 5,
     navTitle: 'Smart et Dumb',
     title: 'Smart et Dumb components',
     lead: 'Deux tendances de conception, pas une règle de Vue.',
@@ -497,7 +210,7 @@ defineProps({
     ]
   },
   {
-    id: 11,
+    id: 6,
     navTitle: 'Couplage et cohésion',
     title: 'Couplage et cohésion',
     lead: 'Viser une forte cohésion et un faible couplage.',
@@ -546,59 +259,6 @@ const emit = defineEmits(['complete'])
 <TaskForm @add-task="addTask" />
 <TaskList :tasks="tasks" />
 <TaskCounter :total="tasks.length" />`
-      }
-    ]
-  },
-  {
-    id: 12,
-    navTitle: 'Bilan',
-    title: 'Mise en pratique et bilan',
-    lead: 'Montrer, expliquer et justifier ses choix.',
-    points: [
-      { title: 'Montrer', text: 'Ajouter, valider, supprimer une tâche.' },
-      { title: 'Expliquer', text: 'Le rôle de chaque composant.' },
-      { title: 'Démontrer', text: 'Les props qui descendent, les événements qui remontent.' },
-      { title: 'Prendre du recul', text: 'Pas d’abstraction inutile.' }
-    ],
-    codes: [
-      {
-        title: 'App.vue final',
-        code: `<script setup>
-import { ref, computed } from 'vue'
-import TaskForm from './components/TaskForm.vue'
-import TaskList from './components/TaskList.vue'
-import TaskCounter from './components/TaskCounter.vue'
-
-const tasks = ref([])
-
-const doneCount = computed(
-  () => tasks.value.filter(t => t.done).length
-)
-
-function addTask(title) {
-  tasks.value.push({ id: Date.now(), title, done: false })
-}
-
-function toggleTask(id) {
-  const task = tasks.value.find(t => t.id === id)
-  task.done = !task.done
-}
-
-function deleteTask(id) {
-  tasks.value = tasks.value.filter(t => t.id !== id)
-}
-</script>
-
-<template>
-  <h1>Mes tâches</h1>
-  <TaskForm @add-task="addTask" />
-  <TaskList
-    :tasks="tasks"
-    @toggle-task="toggleTask"
-    @delete-task="deleteTask"
-  />
-  <TaskCounter :total="tasks.length" :done="doneCount" />
-</template>`
       }
     ]
   }
